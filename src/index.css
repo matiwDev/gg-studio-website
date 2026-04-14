@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  
+  --color-gg-bg: #FFFBF5;
+  --color-gg-coral: #FF8FA3;
+  --color-gg-coral-light: #FFB3C1;
+  --color-gg-dark: #4A3B32;
+  --color-gg-brown: #D4A373;
+  --color-gg-sand: #FAEDCD;
+  --color-gg-pink: #F8AD9D;
+  --color-gg-gold: #F4A261;
+  --color-gg-fuchsia: #FF3366;
+}
+
+@layer utilities {
+  .glass-nav {
+    background-color: rgba(255, 251, 245, 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255, 143, 163, 0.15);
+  }
+  .glass-panel {
+    background-color: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+  }
+  .animate-marquee {
+    animation: marquee 30s linear infinite;
+  }
+  
+  /* Gallery Ratio Classes */
+  .ratio-square { aspect-ratio: 1 / 1; }
+  .ratio-portrait { aspect-ratio: 4 / 5; }
+  .ratio-tall { aspect-ratio: 9 / 16; }
+  .ratio-wide { aspect-ratio: 16 / 9; }
+  
+  /* Image Masking */
+  .organic-mask {
+    border-radius: 40px;
+    /* Optional clip-path for a more organic feel */
+    /* clip-path: polygon(5% 5%, 95% 0%, 100% 95%, 0% 100%); */
+  }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marquee-rtl {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(50%); }
+}
+
+.rtl {
+  direction: rtl;
+}
+
+.rtl .animate-marquee {
+  animation: marquee-rtl 30s linear infinite;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  background-color: var(--color-gg-bg);
+  color: var(--color-gg-dark);
+}
